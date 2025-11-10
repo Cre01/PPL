@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>For Angel — A Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lav1: #f6f4ff;
+    --lav2: #efe8ff;
+    --accent: #9b7be3;
+    --accent-2: #cdb3ff;
+    --soft: rgba(255,255,255,0.6);
+    --text-dark: #2b2138;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 800px at 10% 10%, #fdf9ff 0%, var(--lav1) 15%, var(--lav2) 55%, #f3f0ff 100%);
+    color:var(--text-dark);
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px;
+    box-sizing:border-box;
+  }
+
+  .card{
+    width:min(920px, 94%);
+    max-width:980px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));
+    border-radius:20px;
+    box-shadow: 0 20px 60px rgba(57,36,95,0.12);
+    padding:36px;
+    position:relative;
+    overflow:hidden;
+    backdrop-filter: blur(6px) saturate(1.05);
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  .card::before{
+    content:"";
+    position:absolute;
+    left:-20%;
+    top:-40%;
+    width:160%;
+    height:100%;
+    background: radial-gradient(circle at 50% 30%, rgba(203,179,255,0.35), transparent 30%);
+    pointer-events:none;
+  }
+
+  .sky{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:2;
+  }
+
+  .heart{
+    position:absolute;
+    width:28px;
+    height:26px;
+    transform: translate(-50%,-50%) scale(0.9);
+    opacity:0.85;
+    filter: drop-shadow(0 6px 18px rgba(155,123,227,0.12));
+  }
+  .heart svg { width:100%; height:100%; display:block; }
+
+  .title{
+    font-family: "Playfair Display", serif;
+    font-size:28px;
+    text-align:center;
+    margin:6px 0 8px 0;
+    color:var(--text-dark);
+  }
+  .title .name{
+    display:inline-block;
+    color:var(--accent);
+    padding:6px 12px;
+    border-radius:999px;
+    background: linear-gradient(90deg, rgba(155,123,227,0.12), rgba(205,179,255,0.12));
+    box-shadow: 0 6px 20px rgba(155,123,227,0.08);
+    animation: pulseName 2.8s ease-in-out infinite;
+    font-weight:600;
+  }
+  @keyframes pulseName{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.03); }
+    100%{ transform: scale(1); }
+  }
+
+  .subtitle{
+    text-align:center;
+    font-size:14px;
+    color:#534252;
+    margin-bottom:22px;
+    opacity:0.9;
+  }
+
+  .letter{
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45));
+    border-radius:14px;
+    padding:28px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 8px 30px rgba(40,20,80,0.06);
+    border: 1px solid rgba(200,180,255,0.18);
+    position:relative;
+    z-index:3;
+  }
+
+  .typed-lines{
+    font-size:18px;
+    line-height:1.6;
+    color: #362e3d;
+    font-weight:400;
+    white-space:pre-wrap;
+  }
+
+  .cursor {
+    display:inline-block;
+    width:2px;
+    height:1.25em;
+    background:linear-gradient(180deg, var(--accent), var(--accent-2));
+    vertical-align:text-bottom;
+    margin-left:6px;
+    animation: blink 1s infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0 } }
+
+  .controls{
+    margin-top:18px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    border:none;
+    color:white;
+    padding:10px 16px;
+    border-radius:12px;
+    font-weight:600;
+    box-shadow: 0 8px 20px rgba(155,123,227,0.14);
+    cursor:pointer;
+  }
+  .ghost{
+    background:transparent;
+    color:#57485f;
+    border:1px solid rgba(87,72,95,0.06);
+    box-shadow:none;
+    padding:8px 12px;
+    border-radius:10px;
+  }
+
+  .note{
+    margin-top:14px;
+    font-size:13px;
+    text-align:center;
+    color:#6b5f71;
+    opacity:0.85;
+  }
+
+  @media (max-width:540px){
+    .card{ padding:20px; border-radius:16px; }
+    .title{ font-size:20px }
+    .typed-lines{ font-size:16px }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card">
+    <div class="sky" id="sky"></div>
+
+    <h1 class="title">Angel — <span class="name">if I could hold you right now…</span></h1>
+    <div class="subtitle">Open this when your heart needs a soft place to rest.</div>
+
+    <div class="letter">
+      <div class="typed-lines" id="typed"></div>
+      <span id="cursor" class="cursor"></span>
+
+      <div class="controls">
+        <button class="btn" id="playMusic">Play Music 🎵</button>
+        <button class="btn" id="replay">Read again</button>
+        <button class="btn ghost" id="toggleSpark">Toggle sparkles</button>
+      </div>
+
+      <div class="note">Replace <code>yoursong.mp3</code> with your own song file.</div>
+    </div>
+  </div>
+</div>
+
+<audio id="bgMusic" src="Winona Oak - Piano In The Sky [Official Music Video].mp3"></audio>
+
+<template id="heartTpl">
+  <div class="heart">
+    <svg viewBox="0 0 32 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M23.6 2.6c-2.6 0-4.6 1.9-5.6 3.7-.9-1.8-3-3.7-5.6-3.7C6.3 2.6 2 7.3 2 12.9 2 20.8 12.6 27 16 27s14-6.2 14-14.1c0-5.6-4.3-10.3-6.4-10.3z" fill="url(#g)"></path>
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fbd1ff"/>
+          <stop offset="1" stop-color="#dbb6ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</template>
+
+<script>
+const lines = [
+  "Angel — I wish I could hold you right now.",
+  "I know leaving your mom and coming back feels heavy today.",
+  "It’s okay to be tired. It’s okay to cry. You are allowed to feel everything.",
+  "You carry so much with such a gentle strength — and even the strongest hearts need a rest.",
+  "If I could, I would wrap both of us in a quiet room with soft light and let you breathe.",
+  "Until then, let this little letter be my arms for a moment. I'm with you, always, even when I'm not there.",
+  "Take tonight slow. Drink something warm, rest your head, and remember — you are loved more than words can hold.",
+  "I love you, Angel. I'm proud of you. I'm here, always."
+];
+
+const typeSpeed = 30;
+const linePause = 650;
+const typedEl = document.getElementById('typed');
+const cursor = document.getElementById('cursor');
+let typing = false;
+let sparklesOn = true;
+
+function typeLines(restart=false){
+  if (typing) return;
+  typing = true;
+  typedEl.textContent = "";
+  cursor.style.display = "inline-block";
+  let li = 0;
+
+  function typeLine(){
+    if (li >= lines.length){
+      cursor.style.display = "none";
+      typing = false;
+      return;
+    }
+    const text = lines[li];
+    let idx = 0;
+    const interval = setInterval(()=>{
+      typedEl.textContent += text[idx];
+      idx++;
+      if (idx >= text.length){
+        clearInterval(interval);
+        typedEl.textContent += "\n\n";
+        li++;
+        setTimeout(typeLine, linePause);
+      }
+    }, typeSpeed);
+  }
+
+  if (restart) {
+    typedEl.style.opacity = 0;
+    setTimeout(()=>{ typedEl.style.opacity = 1; typeLine(); }, 160);
+  } else {
+    typeLine();
+  }
+}
+setTimeout(()=> typeLines(), 700);
+
+document.getElementById('replay').addEventListener('click', ()=> typeLines(true));
+
+const music = document.getElementById("bgMusic");
+document.getElementById("playMusic").addEventListener("click", () => {
+  music.volume = 0.3;
+  music.play();
+});
+
+const sky = document.getElementById('sky');
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+const sparkleCount = 36;
+const heartsCount = 6;
+const sparkleEls = [];
+
+for (let i=0;i<sparkleCount;i++){
+  const el = document.createElement('div');
+  const size = Math.floor(rand(4,9));
+  el.style.position = 'absolute';
+  el.style.left = (rand(0,100)) + '%';
+  el.style.top  = (rand(0,100)) + '%';
+  el.style.width = size + 'px';
+  el.style.height = size + 'px';
+  el.style.borderRadius = '50%';
+  el.style.background = 'rgba(255,255,255,' + rand(0.35,0.9) +')';
+  el.style.filter = 'blur(' + rand(0,2) + 'px)';
+  el.style.boxShadow = '0 0 ' + (rand(6,18)) + 'px rgba(180,145,255,0.5)';
+  sky.appendChild(el);
+  sparkleEls.push({el, x: parseFloat(el.style.left), y: parseFloat(el.style.top), vx:rand(-0.02,0.02), vy:rand(-0.02,0.02)});
+}
+
+const heartTpl = document.getElementById('heartTpl');
+const heartEls = [];
+for (let i=0;i<heartsCount;i++){
+  const node = heartTpl.content.cloneNode(true);
+  const container = node.querySelector('.heart');
+  container.style.left = rand(5,95) + '%';
+  container.style.top = rand(80,120) + '%';
+  sky.appendChild(container);
+  heartEls.push({el:container, speed: rand(0.02,0.06)});
+}
+
+let t0 = null;
+function frame(ts){
+  if (!t0) t0 = ts;
+  const dt = (ts - t0)/1000;
+  t0 = ts;
+
+  if (sparklesOn){
+    sparkleEls.forEach(s=>{
+      s.x += s.vx * (dt*60);
+      s.y += s.vy * (dt*60);
+      if (s.x < -3) s.x = 103;
+      if (s.x > 103) s.x = -3;
+      if (s.y < -3) s.y = 103;
+      if (s.y > 103) s.y = -3;
+      s.el.style.left = s.x + '%';
+      s.el.style.top = s.y + '%';
+    });
+    heartEls.forEach(h=>{
+      const cur = parseFloat(h.el.style.top);
+      const nTop = cur - h.speed;
+      h.el.style.top = nTop + '%';
+      if (nTop < -20){
+        h.el.style.top = (rand(98,120)) + '%';
+        h.el.style.left = (rand(5,95)) + '%';
+      }
+    });
+    sky.style.opacity = 1;
+  } else sky.style.opacity = 0;
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+document.getElementById('toggleSpark').addEventListener('click', ()=>{
+  sparklesOn = !sparklesOn;
+  document.getElementById('toggleSpark').textContent = sparklesOn ? 'Toggle sparkles' : 'Show sparkles';
+});
+</script>
+</body>
+</html>
